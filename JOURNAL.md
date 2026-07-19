@@ -27,7 +27,7 @@ guards the scoring logic in `rag/evaluator/relevance_scorer.py`.
 
 **Setup confirmation:** [x] App runs locally at localhost:5173
 
-**Cohort ledger:** [ ] Issue added to cohort ledger
+**Cohort ledger:** [x] Issue added to cohort ledger
 
 ### "Is this right for me?" — scope reasoning
 - **Well-bounded scope.** The fix is confined to test data in a single test file
