@@ -45,3 +45,30 @@ guards the scoring logic in `rag/evaluator/relevance_scorer.py`.
   full running app, Docker, or API keys while iterating.
 - **Availability.** I cross-checked the cohort ledger; #157 is the one Tier-1
   issue still unclaimed, so there's no risk of duplicated effort.
+
+## Week 8 — Reproduction & solution planning
+
+**Reproduction commit link:** REPRO_COMMIT_URL
+
+**Reproduction summary:**
+I ran
+`pytest tests/unit/test_relevance_scorer.py::TestRelevanceScorer::test_query_with_partial_overlap -v`
+and it fails with `assert 1.0 < 0.9`. The "partial overlap" fixture uses the
+query `"Python Django web framework"` (4 tokens) against a chunk that contains
+all four tokens, so the correct scorer returns `4/4 = 1.0`, which violates the
+test's `0.3 < score < 0.9` expectation — confirming the bug lives in the test
+fixture, not in `rag/evaluator/relevance_scorer.py`.
+
+**Reproduction steps:**
+1. `make test-unit` (or the single-test command above).
+2. Observe `FAILED tests/unit/test_relevance_scorer.py::TestRelevanceScorer::test_query_with_partial_overlap`
+   with captured log `avg_score=1.0` and `assert 1.0 < 0.9`.
+
+**PLAN.md link:** https://github.com/duchengt-ops/pathreview/blob/fix/157-relevance-scorer-partial-overlap-fixture/PLAN.md
+
+**Walkthrough video (recommended):**
+
+**Blockers or open questions:**
+Deciding whether the maintainers prefer keeping the range assertion
+(`0.3 < score < 0.9`) or tightening it to an exact expected value once the
+fixture represents true partial overlap. I'll raise this in the PR.
