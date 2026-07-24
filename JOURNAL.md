@@ -48,7 +48,7 @@ guards the scoring logic in `rag/evaluator/relevance_scorer.py`.
 
 ## Week 8 — Reproduction & solution planning
 
-**Reproduction commit link:** REPRO_COMMIT_URL
+**Reproduction commit link:** https://github.com/duchengt-ops/pathreview/commit/64a274191b670de8780b5dbb050c2f6bae0b757c
 
 **Reproduction summary:**
 I ran
